@@ -9,7 +9,7 @@ export function Slider({
   value,
   onChange,
   valueText,
-  labelledBy,
+  label,
   marks = [],
   formatMark,
 }: {
@@ -20,7 +20,7 @@ export function Slider({
   value: number;
   onChange: (value: number) => void;
   valueText: string;
-  labelledBy: string;
+  label: string;
   marks?: number[];
   formatMark?: (v: number) => string;
 }) {
@@ -35,7 +35,7 @@ export function Slider({
         max={max}
         step={step}
         value={clamped}
-        aria-labelledby={labelledBy}
+        aria-label={label}
         aria-valuetext={valueText}
         onChange={(e) => onChange(Number(e.target.value))}
         className="slider h-11 w-full cursor-pointer"
