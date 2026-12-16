@@ -1,0 +1,393 @@
+@import 'tailwindcss';
+
+/*
+ * Design system da v2 (docs/equipe/02-design.md, seção 2).
+ * Os tokens são variáveis CSS: o tema claro é o padrão e o escuro vem de prefers-color-scheme.
+ * As cores padrão do Tailwind são removidas (--color-*: initial) para que nenhum componente
+ * use cor fixa: só existem as cores do design system.
+ */
+@theme static {
+  --color-*: initial;
+  --shadow-*: initial;
+
+  /* Fundos e superfícies */
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-fill: #f5f5f7;
+  --color-fill-secondary: #ebebf0;
+  --color-nav-material: rgba(245, 245, 247, 0.72);
+  --color-segment-thumb: #ffffff;
+  --color-card-border: transparent;
+
+  /* Separadores e bordas */
+  --color-separator: #e3e3e8;
+  --color-border-field: #8e8e93;
+
+  /* Texto */
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #86868b;
+  --color-text-on-accent: #ffffff;
+
+  /* Destaque (roxo) */
+  --color-accent: #6b21a8;
+  --color-accent-fill: #6b21a8;
+  --color-accent-fill-hover: #5a1b8e;
+  --color-accent-fill-press: #4a1675;
+  --color-accent-tint: rgba(107, 33, 168, 0.12);
+
+  /* Semânticas */
+  --color-success: #1f7a70;
+  --color-warning: #9a4a0f;
+  --color-danger: #c0362c;
+  --color-info: var(--color-accent);
+
+  /* Card herói (igual nos dois temas) */
+  --color-hero-text: #ffffff;
+  --color-hero-text-secondary: rgba(255, 255, 255, 0.72);
+  --color-hero-badge: rgba(255, 255, 255, 0.16);
+
+  /* Séries de gráfico */
+  --color-chart-invested: #0070cc;
+  --color-chart-interest: #00a06b;
+  --color-chart-scenario-a: #0070cc;
+  --color-chart-scenario-b: #d07a22;
+  --color-chart-scenario-c: #00a06b;
+  --color-chart-target: #d07a22;
+  --color-chart-marker: var(--color-accent);
+  --color-chart-grid: var(--color-separator);
+  --color-chart-axis: var(--color-text-secondary);
+
+  --color-focus-ring: var(--color-accent);
+
+  /* Sombras */
+  --shadow-card: 0 1px 2px rgba(17, 12, 46, 0.04), 0 4px 16px rgba(17, 12, 46, 0.06);
+  --shadow-elevated: 0 8px 32px rgba(17, 12, 46, 0.16);
+  --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+
+  /* Tipografia: pilha do sistema, sem download */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI Variable', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+  --text-hero: 40px;
+  --text-hero--line-height: 44px;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 700;
+  --text-hero-lg: 56px;
+  --text-hero-lg--line-height: 60px;
+  --text-hero-lg--letter-spacing: -0.02em;
+  --text-hero-lg--font-weight: 700;
+  --text-large-title: 30px;
+  --text-large-title--line-height: 36px;
+  --text-large-title--letter-spacing: -0.01em;
+  --text-large-title--font-weight: 700;
+  --text-large-title-lg: 34px;
+  --text-large-title-lg--line-height: 41px;
+  --text-large-title-lg--letter-spacing: -0.01em;
+  --text-large-title-lg--font-weight: 700;
+  --text-title1: 28px;
+  --text-title1--line-height: 34px;
+  --text-title1--letter-spacing: -0.01em;
+  --text-title1--font-weight: 700;
+  --text-title2: 22px;
+  --text-title2--line-height: 28px;
+  --text-title2--font-weight: 600;
+  --text-title3: 20px;
+  --text-title3--line-height: 25px;
+  --text-title3--font-weight: 600;
+  --text-headline: 17px;
+  --text-headline--line-height: 22px;
+  --text-headline--font-weight: 600;
+  --text-body: 17px;
+  --text-body--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-subheadline: 15px;
+  --text-subheadline--line-height: 20px;
+  --text-footnote: 13px;
+  --text-footnote--line-height: 18px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--letter-spacing: 0.01em;
+
+  /* Raios */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Movimento */
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --breakpoint-xs: 400px;
+}
+
+:root {
+  color-scheme: light dark;
+  --gradient-hero: linear-gradient(135deg, #2b1464 0%, #6b21a8 100%);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --nav-height: 52px;
+  --tabbar-height: 49px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0e0a1a;
+    --color-surface: #1a1430;
+    --color-surface-elevated: #241c3d;
+    --color-fill: #241c3d;
+    --color-fill-secondary: #241c3d;
+    --color-nav-material: rgba(14, 10, 26, 0.72);
+    --color-segment-thumb: #3a2f5c;
+    --color-card-border: rgba(255, 255, 255, 0.06);
+
+    --color-separator: rgba(255, 255, 255, 0.08);
+    --color-border-field: #6f6a82;
+
+    --color-text-primary: #f5f5f7;
+    --color-text-secondary: #a9a6b8;
+    --color-text-tertiary: #6f6a82;
+    --color-text-on-accent: #ffffff;
+
+    --color-accent: #c084fc;
+    --color-accent-fill: #7e22ce;
+    --color-accent-fill-hover: #9333ea;
+    --color-accent-fill-press: #6b21a8;
+    --color-accent-tint: rgba(192, 132, 252, 0.16);
+
+    --color-success: #2a9d8f;
+    --color-warning: #f4a261;
+    --color-danger: #ff6b6b;
+
+    --color-chart-invested: #008ffb;
+    --color-chart-interest: #00e396;
+    --color-chart-scenario-a: #008ffb;
+    --color-chart-scenario-b: #f4a261;
+    --color-chart-scenario-c: #00e396;
+    --color-chart-target: #f4a261;
+
+    --shadow-card: none;
+    --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-separator: #8e8e93;
+    --color-text-secondary: #3a3a3f;
+    --color-text-tertiary: #6e6e73;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --color-separator: #6f6a82;
+    --color-text-secondary: #d4d1e0;
+    --color-text-tertiary: #a9a6b8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  @media (min-width: 1024px) {
+    body {
+      font-size: var(--text-body-lg);
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .hero :focus-visible {
+    outline-color: var(--color-hero-text);
+  }
+  ::selection {
+    background: var(--color-accent-tint);
+  }
+}
+
+@layer components {
+  /* Vidro translúcido (barra superior e tab bar). */
+  .material-bar {
+    background: var(--color-nav-material);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .material-bar {
+      background: var(--color-bg);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .material-bar {
+      background: var(--color-bg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .bg-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  /* Números tabulares. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Skeleton do gráfico (shimmer desligado com reduced-motion). */
+  .skeleton-shimmer {
+    background-image: linear-gradient(90deg, transparent 0%, var(--color-fill-secondary) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer {
+      animation: none;
+      background-image: none;
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  .state-enter {
+    animation: state-enter var(--duration-base) var(--ease-standard);
+  }
+  @keyframes state-enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+
+/* Modo de alto contraste do Windows. */
+@media (forced-colors: active) {
+  .card,
+  .field-box {
+    border: 1px solid CanvasText;
+  }
+  .segment-thumb {
+    outline: 1px solid Highlight;
+  }
+}
+
+/* Slider (taxa de retirada): trilho 4px, parte preenchida no roxo, botão de 28px. */
+@layer components {
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent-fill) 0 var(--fill, 0%),
+      var(--color-fill-secondary) var(--fill, 0%) 100%
+    );
+  }
+  .slider::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-fill-secondary);
+  }
+  .slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-accent-fill);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -12px;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    border: 0.5px solid var(--color-border-field);
+    box-shadow: var(--shadow-thumb);
+  }
+  .slider::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    border: 0.5px solid var(--color-border-field);
+    box-shadow: var(--shadow-thumb);
+  }
+  .slider:focus-visible {
+    outline: none;
+  }
+  .slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .slider:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Números tabulares nos eixos dos gráficos. */
+.recharts-cartesian-axis-tick text,
+.recharts-reference-line text {
+  font-variant-numeric: tabular-nums;
+}
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-wrapper:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
