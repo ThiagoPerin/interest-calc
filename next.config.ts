@@ -12,8 +12,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/', has: [{ type: 'cookie', key: 'locale', value: 'pt' }], destination: '/pt', permanent: false },
       { source: '/', has: [{ type: 'cookie', key: 'locale', value: 'en' }], destination: '/en', permanent: false },
-      { source: '/', has: [{ type: 'header', key: 'accept-language', value: '(?i)\\s*pt.*' }], destination: '/pt', permanent: false },
-      { source: '/', has: [{ type: 'header', key: 'accept-language', value: '(?i)\\s*[a-z].*' }], destination: '/en', permanent: false },
+      { source: '/', has: [{ type: 'header', key: 'accept-language', value: '\\s*[pP][tT].*' }], destination: '/pt', permanent: false },
+      { source: '/', has: [{ type: 'header', key: 'accept-language', value: '\\s*[a-zA-Z].*' }], destination: '/en', permanent: false },
       { source: '/', destination: '/pt', permanent: false },
     ];
   },
