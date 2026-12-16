@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/next';
+import { I18nProvider } from '@/i18n/I18nProvider';
+import { LOCALES, LOCALE_CONFIG, isLocale } from '@/lib/locale';
 import '../globals.css';
-
-const LOCALES = ['pt', 'en'] as const;
 
 export const dynamicParams = false;
 
@@ -12,24 +12,16 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: 'Interest Calc',
-  description: 'Compound interest calculator',
   icons: { icon: '/favicon.ico' },
 };
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
+export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const { locale } = await params;
-  if (!(LOCALES as readonly string[]).includes(locale)) notFound();
+  if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale === 'pt' ? 'pt-BR' : 'en'}>
+    <html lang={LOCALE_CONFIG[locale].htmlLang}>
       <body>
-        {children}
+        <I18nProvider locale={locale}>{children}</I18nProvider>
         <Analytics />
       </body>
     </html>
