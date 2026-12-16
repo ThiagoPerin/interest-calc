@@ -319,3 +319,61 @@
     outline: 1px solid Highlight;
   }
 }
+
+/* Slider (taxa de retirada): trilho 4px, parte preenchida no roxo, botão de 28px. */
+@layer components {
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent-fill) 0 var(--fill, 0%),
+      var(--color-fill-secondary) var(--fill, 0%) 100%
+    );
+  }
+  .slider::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-fill-secondary);
+  }
+  .slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-accent-fill);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -12px;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    border: 0.5px solid var(--color-border-field);
+    box-shadow: var(--shadow-thumb);
+  }
+  .slider::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: var(--color-surface);
+    border: 0.5px solid var(--color-border-field);
+    box-shadow: var(--shadow-thumb);
+  }
+  .slider:focus-visible {
+    outline: none;
+  }
+  .slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  .slider:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
