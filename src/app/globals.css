@@ -377,3 +377,17 @@
     outline-offset: 2px;
   }
 }
+
+/* Números tabulares nos eixos dos gráficos. */
+.recharts-cartesian-axis-tick text,
+.recharts-reference-line text {
+  font-variant-numeric: tabular-nums;
+}
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-wrapper:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
