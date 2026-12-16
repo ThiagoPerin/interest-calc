@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/next';
 import { AppShell } from '@/components/layout/AppShell';
 import { I18nProvider } from '@/i18n/I18nProvider';
+import { InputsProvider } from '@/state/InputsProvider';
 import { LOCALES, LOCALE_CONFIG, isLocale } from '@/lib/locale';
 import '../globals.css';
 
@@ -31,7 +32,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
     <html lang={LOCALE_CONFIG[locale].htmlLang}>
       <body>
         <I18nProvider locale={locale}>
-          <AppShell>{children}</AppShell>
+          <InputsProvider>
+            <AppShell>{children}</AppShell>
+          </InputsProvider>
         </I18nProvider>
         <Analytics />
       </body>
