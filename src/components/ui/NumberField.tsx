@@ -30,6 +30,8 @@ interface NumberFieldProps {
   className?: string;
   /** Força a exibição do erro (ex.: depois de "Ir para o campo"). */
   forceError?: boolean;
+  /** "inline": rótulo à esquerda e campo compacto (faixa global). */
+  layout?: 'stacked' | 'inline';
 }
 
 const DECIMALS: Record<NumberKind, { min: number; max: number }> = {
@@ -77,7 +79,9 @@ export function NumberField({
   accessory,
   className,
   forceError,
+  layout = 'stacked',
 }: NumberFieldProps) {
+  const inline = layout === 'inline';
   const { locale } = useI18n();
   const errorText = useFieldErrorText();
   const messageId = useId();
@@ -94,8 +98,8 @@ export function NumberField({
   const showError = Boolean(error) && (touched || Boolean(forceError));
 
   return (
-    <div className={className}>
-      <div className="mb-1.5 flex min-h-8 items-center justify-between gap-3">
+    <div className={cn(inline && 'flex flex-wrap items-center gap-x-2', className)}>
+      <div className={cn('flex min-h-8 items-center justify-between gap-3', !inline && 'mb-1.5')}>
         <label htmlFor={id} className="text-subheadline font-semibold text-text-primary">
           {label}
           {srUnit && <span className="sr-only"> ({srUnit})</span>}
@@ -105,6 +109,7 @@ export function NumberField({
       <div
         className={cn(
           'field-box flex h-11 items-center gap-2 rounded-md border bg-fill px-3 transition-[border-color] duration-[var(--duration-fast)]',
+          inline && 'w-28',
           'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus-ring',
           showError
             ? 'border-2 border-danger px-[11px]'
@@ -155,7 +160,7 @@ export function NumberField({
       {(showError || help) && (
         <p
           id={messageId}
-          className={cn('mt-1.5 flex items-start gap-1 text-footnote', showError ? 'text-danger' : 'text-text-secondary')}
+          className={cn('mt-1.5 flex items-start gap-1 text-footnote', inline && 'basis-full', showError ? 'text-danger' : 'text-text-secondary')}
         >
           {showError && error ? (
             <>
